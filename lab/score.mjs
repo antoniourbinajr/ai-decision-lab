@@ -158,21 +158,21 @@ export function tally(readers, rows) {
         `<li><strong>${label}</strong>` +
         `<svg viewBox="0 0 99 99" aria-hidden="true">${squares}</svg>` +
         `<span class="count${s.wrongRelease ? " bad" : ""}"><b>${s.wrongRelease}</b> wrong</span>` +
-        `<span class="held">${s.extraReview} clear ones stopped</span></li>`
+        `<span class="held">${s.extraReview} clear orders held</span></li>`
       );
     })
     .join("");
 }
 export const tallies = {
   "tally-readers": [
-    ["Simple program", "Parser", "filled"],
-    ["Qwen, a small AI", "Qwen 1.5B", "filled"],
+    ["Parser", "Parser", "filled"],
+    ["Qwen 1.5B", "Qwen 1.5B", "filled"],
     ["Claude", "Claude", "filled"],
     ["GPT", "GPT", "filled"],
   ],
   "tally-checks": [
     ["Qwen alone", "Qwen 1.5B", "filled"],
-    ["Program checks Qwen", "Qwen 1.5B", "agree"],
+    ["Parser checks Qwen", "Qwen 1.5B", "agree"],
     ["Claude checks Qwen", "Qwen 1.5B", "claude"],
     ["Claude alone", "Claude", "filled"],
   ],

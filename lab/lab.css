@@ -539,15 +539,6 @@ thead td {
 .lab-intro .tally-key {
   grid-column: 1 / -1;
 }
-.lab-intro .intro {
-  color: inherit;
-}
-.lab-intro .lab-question {
-  font-weight: bold;
-}
-.lab-links {
-  grid-column: 1 / -1;
-}
 .lab-source {
   color: var(--blue);
   font-size: 15px;

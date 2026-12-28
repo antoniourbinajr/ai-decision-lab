@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="canonical" href="https://antoniourbinajr.com/lab/" />
     <title>AI Decision Lab | Antonio Urbina Jr.</title>
-    <meta name="description" content="When should AI stop and ask a person? I gave 100 made-up orders to a simple program and three AI models to see which ones they’d send out wrong." />
+    <meta name="description" content="100 synthetic purchase order messages read by a rules parser, Qwen, Claude and GPT. See which orders each would ship wrong and when a person should step in." />
     <meta name="theme-color" content="#faf9f5" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="AI Decision Lab | Antonio Urbina Jr." />
-    <meta property="og:description" content="When should AI stop and ask a person? 100 made-up orders, four readers, and the ones they’d send out wrong." />
+    <meta property="og:description" content="100 synthetic purchase order messages, four readers, and the orders each would ship wrong." />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/assets/site.css" />
     <link rel="stylesheet" href="/lab/lab.css" />
@@ -25,35 +25,31 @@
       <section class="lab-intro">
         <h1>AI Decision Lab</h1>
         <div>
-          <p class="intro lab-question">When should AI stop and ask a person?</p>
           <p class="intro">
-            A customer’s form says 20 and their note says 24. You’d ask which one. Some software just picks a number and sends the order.
+            I gave the same 100 made-up order messages to a simple rules-based parser and three AI models, then released every order they filled in. The parser released 38 wrong orders. Qwen, a small model that runs locally, released 44. Claude and GPT released none.
           </p>
-          <p class="intro">
-            I gave 100 made-up orders to a simple program and three AI models. Red squares are the ones they’d have sent out wrong.
-          </p>
+          <p><a class="lab-source" href="https://github.com/antoniourbinajr/ai-decision-lab">View source on GitHub ↗</a></p>
         </div>
-        <ul class="tally" id="tally-readers"><li><strong>Simple program</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="wrong" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h79"/><path class="good" d="M80 34.5h19M0 44.5h99M0 54.5h9"/><path class="extra" d="M10 54.5h89M0 64.5h99M0 74.5h49"/><path class="asked" d="M50 74.5h49M0 84.5h99M0 94.5h99"/></svg><span class="count bad"><b>38</b> wrong</span><span class="held">24 clear ones stopped</span></li><li><strong>Qwen, a small AI</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="wrong" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h39"/><path class="good" d="M40 44.5h59M0 54.5h99M0 64.5h99M0 74.5h99M0 84.5h89"/><path class="extra" d="M90 84.5h9M0 94.5h9"/><path class="asked" d="M10 94.5h89"/></svg><span class="count bad"><b>44</b> wrong</span><span class="held">2 clear ones stopped</span></li><li><strong>Claude</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="good" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h99M0 54.5h99M0 64.5h29"/><path class="asked" d="M30 64.5h69M0 74.5h99M0 84.5h99M0 94.5h99"/></svg><span class="count"><b>0</b> wrong</span><span class="held">0 clear ones stopped</span></li><li><strong>GPT</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="good" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h99M0 54.5h99M0 64.5h29"/><path class="asked" d="M30 64.5h69M0 74.5h99M0 84.5h99M0 94.5h99"/></svg><span class="count"><b>0</b> wrong</span><span class="held">0 clear ones stopped</span></li></ul>
+        <ul class="tally" id="tally-readers"><li><strong>Parser</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="wrong" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h79"/><path class="good" d="M80 34.5h19M0 44.5h99M0 54.5h9"/><path class="extra" d="M10 54.5h89M0 64.5h99M0 74.5h49"/><path class="asked" d="M50 74.5h49M0 84.5h99M0 94.5h99"/></svg><span class="count bad"><b>38</b> wrong</span><span class="held">24 clear orders held</span></li><li><strong>Qwen 1.5B</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="wrong" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h39"/><path class="good" d="M40 44.5h59M0 54.5h99M0 64.5h99M0 74.5h99M0 84.5h89"/><path class="extra" d="M90 84.5h9M0 94.5h9"/><path class="asked" d="M10 94.5h89"/></svg><span class="count bad"><b>44</b> wrong</span><span class="held">2 clear orders held</span></li><li><strong>Claude</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="good" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h99M0 54.5h99M0 64.5h29"/><path class="asked" d="M30 64.5h69M0 74.5h99M0 84.5h99M0 94.5h99"/></svg><span class="count"><b>0</b> wrong</span><span class="held">0 clear orders held</span></li><li><strong>GPT</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="good" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h99M0 54.5h99M0 64.5h29"/><path class="asked" d="M30 64.5h69M0 74.5h99M0 84.5h99M0 94.5h99"/></svg><span class="count"><b>0</b> wrong</span><span class="held">0 clear orders held</span></li></ul>
         <ul class="tally-key">
-          <li><svg viewBox="0 0 9 9" aria-hidden="true"><path class="wrong" d="M0 4.5h9"/></svg>Would go out wrong</li>
-          <li><svg viewBox="0 0 9 9" aria-hidden="true"><path class="good" d="M0 4.5h9"/></svg>Would go out right</li>
-          <li><svg viewBox="0 0 9 9" aria-hidden="true"><path class="extra" d="M0 4.5h9"/></svg>Clear, but stopped anyway</li>
-          <li><svg viewBox="0 0 9 9" aria-hidden="true"><path class="asked" d="M0 4.5h9"/></svg>Unclear, left for a person</li>
+          <li><svg viewBox="0 0 9 9" aria-hidden="true"><path class="wrong" d="M0 4.5h9"/></svg>Wrong order released</li>
+          <li><svg viewBox="0 0 9 9" aria-hidden="true"><path class="good" d="M0 4.5h9"/></svg>Right order released</li>
+          <li><svg viewBox="0 0 9 9" aria-hidden="true"><path class="extra" d="M0 4.5h9"/></svg>Clear order held</li>
+          <li><svg viewBox="0 0 9 9" aria-hidden="true"><path class="asked" d="M0 4.5h9"/></svg>Unclear order held for a person</li>
         </ul>
-        <p class="lab-links"><a class="lab-source" href="https://github.com/antoniourbinajr/ai-decision-lab">View source on GitHub ↗</a></p>
       </section>
 
       <section class="check" aria-labelledby="check-title">
         <h2 id="check-title">A check is only as good as the checker</h2>
         <div class="check-copy">
           <p>
-            Qwen, the small AI, got 44 wrong. So I had a second reader check it, and an order only went out if both read it the same way. With the simple program checking, 6 wrong ones still got through and 49 clear ones were stopped. With Claude checking, none went out wrong and 18 clear ones were stopped.
+            Next I held Qwen’s orders until a second reader got the same values. With the parser checking, 6 wrong orders still went out and 49 clear ones sat waiting for a person. With Claude checking, none went out wrong and 18 clear ones waited.
           </p>
           <p>
-            Claude did better alone. It sent out all 63 clear orders and nothing wrong, so on these messages adding Qwen gains nothing. The check also uses Claude every time, so I’m not claiming it saves time or money.
+            Claude did better alone. It released all 63 clear orders and nothing wrong, so on these messages adding Qwen gains nothing. The check also calls Claude, so I’m not claiming it saves time or money.
           </p>
         </div>
-        <ul class="tally" id="tally-checks"><li><strong>Qwen alone</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="wrong" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h39"/><path class="good" d="M40 44.5h59M0 54.5h99M0 64.5h99M0 74.5h99M0 84.5h89"/><path class="extra" d="M90 84.5h9M0 94.5h9"/><path class="asked" d="M10 94.5h89"/></svg><span class="count bad"><b>44</b> wrong</span><span class="held">2 clear ones stopped</span></li><li><strong>Program checks Qwen</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="wrong" d="M0 4.5h59"/><path class="good" d="M60 4.5h39M0 14.5h79"/><path class="extra" d="M80 14.5h19M0 24.5h99M0 34.5h99M0 44.5h99M0 54.5h99M0 64.5h69"/><path class="asked" d="M70 64.5h29M0 74.5h99M0 84.5h99M0 94.5h99"/></svg><span class="count bad"><b>6</b> wrong</span><span class="held">49 clear ones stopped</span></li><li><strong>Claude checks Qwen</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="good" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h49"/><path class="extra" d="M50 44.5h49M0 54.5h99M0 64.5h29"/><path class="asked" d="M30 64.5h69M0 74.5h99M0 84.5h99M0 94.5h99"/></svg><span class="count"><b>0</b> wrong</span><span class="held">18 clear ones stopped</span></li><li><strong>Claude alone</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="good" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h99M0 54.5h99M0 64.5h29"/><path class="asked" d="M30 64.5h69M0 74.5h99M0 84.5h99M0 94.5h99"/></svg><span class="count"><b>0</b> wrong</span><span class="held">0 clear ones stopped</span></li></ul>
+        <ul class="tally" id="tally-checks"><li><strong>Qwen alone</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="wrong" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h39"/><path class="good" d="M40 44.5h59M0 54.5h99M0 64.5h99M0 74.5h99M0 84.5h89"/><path class="extra" d="M90 84.5h9M0 94.5h9"/><path class="asked" d="M10 94.5h89"/></svg><span class="count bad"><b>44</b> wrong</span><span class="held">2 clear orders held</span></li><li><strong>Parser checks Qwen</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="wrong" d="M0 4.5h59"/><path class="good" d="M60 4.5h39M0 14.5h79"/><path class="extra" d="M80 14.5h19M0 24.5h99M0 34.5h99M0 44.5h99M0 54.5h99M0 64.5h69"/><path class="asked" d="M70 64.5h29M0 74.5h99M0 84.5h99M0 94.5h99"/></svg><span class="count bad"><b>6</b> wrong</span><span class="held">49 clear orders held</span></li><li><strong>Claude checks Qwen</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="good" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h49"/><path class="extra" d="M50 44.5h49M0 54.5h99M0 64.5h29"/><path class="asked" d="M30 64.5h69M0 74.5h99M0 84.5h99M0 94.5h99"/></svg><span class="count"><b>0</b> wrong</span><span class="held">18 clear orders held</span></li><li><strong>Claude alone</strong><svg viewBox="0 0 99 99" aria-hidden="true"><path class="good" d="M0 4.5h99M0 14.5h99M0 24.5h99M0 34.5h99M0 44.5h99M0 54.5h99M0 64.5h29"/><path class="asked" d="M30 64.5h69M0 74.5h99M0 84.5h99M0 94.5h99"/></svg><span class="count"><b>0</b> wrong</span><span class="held">0 clear orders held</span></li></ul>
         <p class="note">Each square is one message. GPT gave the same totals as Claude when it did the checking. These are hand-written test messages with one recorded answer each, so the counts don’t predict results on real orders.
           <button type="button" class="open" data-case="3-4" data-rule="claude" hidden>See an order Claude stopped</button>
         </p>
@@ -61,7 +57,7 @@
 
       <section id="bench" aria-labelledby="bench-title" hidden>
         <h2 id="bench-title">Try an order</h2>
-        <p class="bench-intro">Pick a message and see what each one read. The parser is the simple program from the squares above. “Released” means the order goes out with nobody looking. “Held” means it waits for a person.</p>
+        <p class="bench-intro">Reading an order is easy to demo. The harder part is deciding when the software should stop and ask someone. Try a correction, a Spanish request or a split delivery. Then change the release rule.</p>
         <div class="choices">
           <label>Scenario <select id="category"></select></label>
           <label>Message <select id="group"></select></label>
