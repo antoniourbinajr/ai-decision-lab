@@ -1,5 +1,7 @@
 # AI Decision Lab
 
+[Try it live](https://antoniourbinajr.com/lab/)
+
 **When should an order go to a person?** I gave the same 100 made-up order messages to a simple rules-based parser and three AI models, then released every order they filled in. The parser released 38 wrong orders. Qwen, a small model that runs locally, released 44. Claude and GPT released none.
 
 Then I held Qwen's orders until a second reader got the same values.
