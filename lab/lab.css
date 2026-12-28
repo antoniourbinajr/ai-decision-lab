@@ -543,6 +543,7 @@ thead td {
   color: var(--blue);
   font-size: 15px;
   font-weight: bold;
+  padding-block: 10px;
 }
 .check h2,
 .bench-intro {
