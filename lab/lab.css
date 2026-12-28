@@ -464,10 +464,16 @@ thead td {
 .tally {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 4vw, 56px);
+  gap: 0 clamp(10px, 4vw, 56px);
+}
+/* Labels can wrap to different heights, so the squares share one row. */
+.tally li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
 }
 .tally strong {
-  display: block;
+  align-self: end;
   line-height: 1.25;
 }
 .tally svg {
@@ -564,14 +570,11 @@ thead td {
     margin-top: 20px;
   }
   .tally {
-    gap: 12px;
+    column-gap: 12px;
   }
   .tally strong {
     font-size: 14px;
     letter-spacing: -0.02em;
-  }
-  #tally-checks strong {
-    min-height: 2.5em;
   }
   .tally .count {
     font-size: 16px;
