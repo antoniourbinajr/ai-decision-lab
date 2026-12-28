@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { score, summarize } from "../lab/score.mjs";
 import { cases, variants } from "../lab/cases.mjs";
+import { rules } from "../lab/engine.mjs";
 const readers = score(
   ...["results", "results-claude", "results-gpt"].map((name) =>
     JSON.parse(
@@ -10,7 +11,7 @@ const readers = score(
 );
 const groups = ["All", ...variants];
 const report = groups.flatMap((category, k) =>
-  ["filled", "agree"].flatMap((rule) =>
+  Object.keys(rules).flatMap((rule) =>
     readers.map((reader) => ({
       category,
       rule,

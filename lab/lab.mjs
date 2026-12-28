@@ -18,6 +18,7 @@ const said = {
 const ruleName = {
   filled: "every field is filled in",
   agree: "every field is filled in and the parser matches",
+  claude: "every field is filled in and Claude matches",
 };
 let current = cases.findIndex((c) => c.id === "0-4"),
   rule = "filled",
@@ -159,7 +160,8 @@ async function init() {
     draw();
   };
   $("#swap").onclick = () => {
-    rule = rule === "filled" ? "agree" : "filled";
+    const order = Object.keys(ruleName);
+    rule = order[(order.indexOf(rule) + 1) % order.length];
     draw();
   };
   $("#grid").onclick = (e) => {

@@ -454,3 +454,144 @@ thead td {
     width: 100%;
   }
 }
+
+/* Every message as one square, so the wrong orders are visible before any reading. */
+.tally,
+.tally-key {
+  list-style: none;
+  padding: 0;
+}
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 4vw, 56px);
+}
+.tally strong {
+  display: block;
+  line-height: 1.25;
+}
+.tally svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 10px 0 12px;
+}
+.tally path,
+.tally-key path {
+  stroke: none;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.tally .wrong,
+.tally-key .wrong {
+  fill: var(--wrong);
+}
+.tally .good,
+.tally-key .good {
+  fill: var(--blue);
+}
+.tally .extra,
+.tally-key .extra {
+  fill: #8b9099;
+}
+.tally .asked,
+.tally-key .asked {
+  fill: none;
+  stroke: var(--blue);
+}
+.tally .count,
+.tally .held {
+  display: block;
+  line-height: 1.3;
+}
+.tally .count {
+  font-size: 19px;
+}
+.tally .held {
+  font-size: 15px;
+  color: var(--muted);
+}
+.tally-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  font-size: 15px;
+}
+.tally-key li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tally-key svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.lab-intro {
+  row-gap: 34px;
+}
+.lab-intro .tally,
+.lab-intro .tally-key {
+  grid-column: 1 / -1;
+}
+.lab-source {
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: bold;
+}
+.check h2,
+.bench-intro {
+  text-wrap: balance;
+}
+.check-copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  padding: 28px 0 34px;
+}
+.check > .note {
+  max-width: 80ch;
+}
+.bench-intro {
+  max-width: 68ch;
+  padding-top: 26px;
+}
+@media (max-width: 700px) {
+  .lab-intro .tally {
+    margin-top: 28px;
+  }
+  .lab-intro .tally-key {
+    margin-top: 20px;
+  }
+  .tally {
+    gap: 12px;
+  }
+  .tally strong {
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+  #tally-checks strong {
+    min-height: 2.5em;
+  }
+  .tally .count {
+    font-size: 16px;
+  }
+  .tally .held {
+    font-size: 13px;
+  }
+  .tally-key {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    font-size: 13px;
+  }
+  .tally-key li {
+    align-items: start;
+    line-height: 1.3;
+  }
+  .check-copy {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 22px 0 26px;
+  }
+}
