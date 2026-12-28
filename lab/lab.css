@@ -550,6 +550,7 @@ thead td {
 }
 .check > .note {
   max-width: 80ch;
+  margin-top: 26px;
 }
 .bench-intro {
   max-width: 68ch;
