@@ -1,5 +1,5 @@
 import { cases } from "./cases.mjs";
-import { parse, clean, same, outcome, fields } from "./engine.mjs";
+import { parse, clean, same, outcome, fields, rules } from "./engine.mjs";
 
 function check(source) {
   if (source.runs.length !== cases.length)
@@ -44,12 +44,15 @@ export function score(qwen, claude, gpt) {
   }
   for (const r of readers) {
     r.outcomes = Object.fromEntries(
-      ["filled", "agree"].map((rule) => [
-        rule,
-        cases.map((c, i) =>
-          outcome(r.readings[i], parsed[i], c.expected, rule),
-        ),
-      ]),
+      Object.entries(rules).map(([rule, checker]) => {
+        const check = readers.find((x) => x.name === checker)?.readings;
+        return [
+          rule,
+          cases.map((c, i) =>
+            outcome(r.readings[i], check?.[i], c.expected, rule),
+          ),
+        ];
+      }),
     );
   }
   return readers;
@@ -119,3 +122,58 @@ export function totals(readers, rule, indices) {
     "</tbody></table>"
   );
 }
+
+// Each chart is a 10 by 10 square with one cell per message, filled row by row.
+// A run of cells is one line. The dash pattern in lab.css cuts it into squares.
+function cells(from, n) {
+  let d = "";
+  for (let i = from; i < from + n; i = (Math.floor(i / 10) + 1) * 10) {
+    const end = Math.min(from + n, (Math.floor(i / 10) + 1) * 10);
+    const row = Math.floor(i / 10) * 10;
+    d += `M${(i % 10) * 10} ${row + 4.5}h${(end - i) * 10 - 1}`;
+  }
+  return d;
+}
+export function tally(readers, rows) {
+  return rows
+    .map(([label, name, rule]) => {
+      const s = summarize(
+        readers.find((r) => r.name === name),
+        rule,
+      );
+      let from = 0;
+      const squares = [
+        ["wrong", s.wrongRelease],
+        ["good", s.correctRelease],
+        ["extra", s.extraReview],
+        ["asked", s.neededReview],
+      ]
+        .map(([state, n]) => {
+          const d = cells(from, n);
+          from += n;
+          return n ? `<path class="${state}" d="${d}"/>` : "";
+        })
+        .join("");
+      return (
+        `<li><strong>${label}</strong>` +
+        `<svg viewBox="0 0 99 99" aria-hidden="true">${squares}</svg>` +
+        `<span class="count${s.wrongRelease ? " bad" : ""}"><b>${s.wrongRelease}</b> wrong</span>` +
+        `<span class="held">${s.extraReview} clear orders held</span></li>`
+      );
+    })
+    .join("");
+}
+export const tallies = {
+  "tally-readers": [
+    ["Parser", "Parser", "filled"],
+    ["Qwen 1.5B", "Qwen 1.5B", "filled"],
+    ["Claude", "Claude", "filled"],
+    ["GPT", "GPT", "filled"],
+  ],
+  "tally-checks": [
+    ["Qwen alone", "Qwen 1.5B", "filled"],
+    ["Parser checks Qwen", "Qwen 1.5B", "agree"],
+    ["Claude checks Qwen", "Qwen 1.5B", "claude"],
+    ["Claude alone", "Claude", "filled"],
+  ],
+};

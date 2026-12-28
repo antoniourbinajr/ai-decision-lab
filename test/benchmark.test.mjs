@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { cases, variants } from "../lab/cases.mjs";
-import { parse, complete, outcome, clean } from "../lab/engine.mjs";
-import { score, summarize } from "../lab/score.mjs";
+import { parse, complete, outcome, clean, rules } from "../lab/engine.mjs";
+import { score, summarize, tally } from "../lab/score.mjs";
 const files = ["results", "results-claude", "results-gpt"].map((name) =>
   JSON.parse(
     readFileSync(new URL("../lab/" + name + ".json", import.meta.url)),
@@ -57,19 +57,63 @@ test("missing, reordered or edited records cannot silently change the score", ()
     assert.throws(() => score(...copy));
   }
 });
-test("both policies account for every case and agreement only removes releases", () => {
-  for (const reader of score(...files)) {
-    const a = summarize(reader, "filled"),
-      b = summarize(reader, "agree");
-    for (const s of [a, b])
-      assert.equal(
-        s.correctRelease + s.wrongRelease + s.neededReview + s.extraReview,
-        s.n,
-      );
-    assert.ok(
-      b.wrongRelease <= a.wrongRelease && b.correctRelease <= a.correctRelease,
+test("a second model holds a conflict the parser lets through", () => {
+  const i = cases.findIndex((x) => x.id === "3-4");
+  const [parser, qwen, claude] = score(...files).map((r) => r.readings[i]);
+  const { expected } = cases[i];
+  assert.equal(outcome(qwen, parser, expected, "agree"), "wrong");
+  assert.equal(claude.quantity, null);
+  assert.equal(outcome(qwen, claude, expected, "claude"), "asked");
+});
+test("no reader can change its own column by checking itself", () => {
+  const readers = score(...files);
+  for (const [rule, checker] of Object.entries(rules)) {
+    const reader = readers.find((r) => r.name === checker);
+    if (reader) assert.deepEqual(reader.outcomes[rule], reader.outcomes.filled);
+  }
+});
+test("the counts quoted on the page and in the README match the recordings", () => {
+  const readers = score(...files);
+  const counts = (name, rule) => {
+    const s = summarize(
+      readers.find((r) => r.name === name),
+      rule,
     );
-    assert.equal(a.exact, b.exact);
+    return [s.correctRelease, s.wrongRelease, s.extraReview];
+  };
+  assert.deepEqual(counts("Parser", "filled"), [13, 38, 24]);
+  assert.deepEqual(counts("Qwen 1.5B", "filled"), [45, 44, 2]);
+  assert.deepEqual(counts("Claude", "filled"), [63, 0, 0]);
+  assert.deepEqual(counts("GPT", "filled"), [63, 0, 0]);
+  assert.deepEqual(counts("Qwen 1.5B", "agree"), [12, 6, 49]);
+  assert.deepEqual(counts("Qwen 1.5B", "claude"), [45, 0, 18]);
+  assert.deepEqual(counts("Qwen 1.5B", "gpt"), [45, 0, 18]);
+});
+test("each square chart draws one cell per message", () => {
+  const readers = score(...files);
+  for (const rule of Object.keys(rules))
+    for (const r of readers) {
+      const svg = tally([r], [[r.name, r.name, rule]]);
+      const runs = [...svg.matchAll(/M\d+ [\d.]+h(\d+)/g)];
+      const drawn = runs.reduce((sum, [, w]) => sum + (Number(w) + 1) / 10, 0);
+      assert.equal(drawn, cases.length);
+    }
+});
+test("every rule accounts for every case and a check only removes releases", () => {
+  for (const reader of score(...files)) {
+    const a = summarize(reader, "filled");
+    for (const rule of Object.keys(rules)) {
+      const b = summarize(reader, rule);
+      assert.equal(
+        b.correctRelease + b.wrongRelease + b.neededReview + b.extraReview,
+        b.n,
+      );
+      assert.ok(
+        b.wrongRelease <= a.wrongRelease &&
+          b.correctRelease <= a.correctRelease,
+      );
+      assert.equal(a.exact, b.exact);
+    }
     const parts = variants.map((_, v) =>
       summarize(
         reader,

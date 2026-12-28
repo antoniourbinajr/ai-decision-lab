@@ -17,14 +17,22 @@ export const clean = (reading) =>
   );
 export const same = (a, b) => fields.every((f) => a[f] === b[f]);
 export const complete = (a) => fields.every((f) => a[f] !== null);
-// rule "filled": release when no field is blank.
-// rule "agree": also require the parser to have read the same three values.
-export const releases = (reading, parsed, rule) =>
-  complete(reading) && (rule === "filled" || same(reading, parsed));
+// Each release rule names the reader that has to agree before an order goes out.
+// "filled" asks nobody. It only needs every field filled in.
+export const rules = {
+  filled: null,
+  agree: "Parser",
+  claude: "Claude",
+  gpt: "GPT",
+};
+// check is what the rule's second reader extracted from the same message.
+// A blank from the second reader never matches a filled field, so the order is held.
+export const releases = (reading, check, rule) =>
+  complete(reading) && (rule === "filled" || same(reading, check));
 // good = right order released, wrong = wrong order released,
 // asked = held and a person was needed, extra = held but the message was clear.
-export function outcome(reading, parsed, expected, rule) {
-  if (releases(reading, parsed, rule))
+export function outcome(reading, check, expected, rule) {
+  if (releases(reading, check, rule))
     return same(reading, expected) ? "good" : "wrong";
   return complete(expected) ? "extra" : "asked";
 }
