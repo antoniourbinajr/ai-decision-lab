@@ -1,0 +1,17 @@
+{
+  "name": "ai-decision-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline, inspectable benchmark for purchase order extraction and human review.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "score": "node scripts/report.mjs",
+    "build": "node scripts/build-lab.mjs",
+    "check": "npm test && npm run build && git diff --exit-code -- lab/index.html"
+  }
+}

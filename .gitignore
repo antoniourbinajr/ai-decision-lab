@@ -1,0 +1,7 @@
+.runs/
+*.tmp
+*.log
+.env*
+.DS_Store
+node_modules/
+.vercel/

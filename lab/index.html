@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AI Decision Lab | Antonio Urbina Jr.</title>
+    <meta name="description" content="100 synthetic purchase order messages read by a rules parser, Qwen, Claude and GPT. See which orders each would ship wrong and when a person should step in." />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI Decision Lab | Antonio Urbina Jr." />
+    <meta property="og:description" content="100 synthetic purchase order messages, four readers, and the orders each would ship wrong." />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/lab/lab.css" />
+    <script type="module" src="/lab/lab.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="https://antoniourbinajr.com/" aria-label="Antonio Urbina Jr. home"><span>AU</span> antonio<span class="dot">.</span>urbina</a>
+      <a href="https://antoniourbinajr.com/#work">All work</a>
+    </header>
+    <main id="main" tabindex="-1" class="wrap">
+      <section class="lab-intro">
+        <h1>AI Decision Lab</h1>
+        <div>
+          <p class="intro">
+            Reading an order is easy to demo. The harder part is deciding when
+            the software should stop and ask someone.
+          </p>
+          <p>
+            I tested 100 synthetic messages with a rules-based parser, Qwen, Claude and GPT. Try a correction, a Spanish request or a split delivery. Then change the release rule.
+          </p>
+        </div>
+      </section>
+
+      <section id="bench" aria-labelledby="bench-title" hidden>
+        <h2 id="bench-title">Try an order</h2>
+        <div class="choices">
+          <label>Scenario <select id="category"></select></label>
+          <label>Message <select id="group"></select></label>
+          <button id="next" type="button">Next message →</button>
+        </div>
+        <blockquote id="message" aria-live="polite"></blockquote>
+        <fieldset id="rules">
+          <legend>Release the order when</legend>
+          <label><input type="radio" name="rule" value="filled" checked /><span>Every field is filled in</span></label>
+          <label><input type="radio" name="rule" value="agree" /><span>The parser also read the same values</span></label>
+          <p class="note">The second rule can’t help the parser, because it would be checking itself.</p>
+        </fieldset>
+        <table id="reading">
+          <caption class="sr-only">What each reader extracted from the selected message</caption>
+          <thead>
+            <tr><td></td><th scope="col">Parser</th><th scope="col">Qwen 1.5B</th><th scope="col">Claude</th><th scope="col">GPT</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="verdict" role="status"></p>
+      </section>
+
+      <p id="error" hidden role="alert">The recordings didn’t load. The saved totals below use the first release rule.</p>
+      <section id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Benchmark results</h2>
+        <noscript>Saved results for all 100 messages. An order is released if all three fields are filled.</noscript>
+        <div id="filters" hidden>
+          <label>Score <select id="scope"><option value="-1">All 100 messages</option></select></label>
+          <p class="rule-line">Release when <strong id="rule-name"></strong>. <button type="button" id="swap">Switch rule</button></p>
+        </div>
+        <div id="totals"><table><thead><tr><td></td><th scope="col">Parser</th><th scope="col">Qwen 1.5B</th><th scope="col">Claude</th><th scope="col">GPT</th></tr></thead><tbody><tr><th scope="row">Exact matches</th><td>31 / 100</td><td>54 / 100</td><td>98 / 100</td><td>100 / 100</td></tr><tr><th scope="row">Correct releases</th><td>13</td><td>45</td><td>63</td><td>63</td></tr><tr><th scope="row">Wrong releases</th><td class="bad">38</td><td class="bad">44</td><td>0</td><td>0</td></tr><tr><th scope="row">Needed reviews</th><td>25</td><td>9</td><td>37</td><td>37</td></tr><tr><th scope="row">Clear orders held</th><td>24</td><td>2</td><td>0</td><td>0</td></tr><tr><th scope="row">Median time</th><td>&lt;1 ms</td><td>0.5 s</td><td>1.5 s</td><td>5.5 s</td></tr><tr><th scope="row">95th percentile</th><td>&lt;1 ms</td><td>0.6 s</td><td>2.4 s</td><td>19.6 s</td></tr><tr><th scope="row">API estimate</th><td>Local</td><td>Local</td><td>$0.029</td><td>N/A</td></tr></tbody></table></div>
+        <p class="note">An exact match includes blank fields when the request is unclear. A wrong release means at least one field differs from the answer key. Timings include different overheads. See the method below.</p>
+        <div id="live" hidden>
+          <h3 id="grid-title"></h3>
+          <p class="note">Each row follows the same message order. Select a square to inspect it.</p>
+          <table id="grid">
+            <caption class="sr-only">Decisions for the current scenario, in message order</caption>
+            <tbody></tbody>
+          </table>
+          <ul class="key">
+            <li><i class="good">✓</i>Correct release</li>
+            <li><i class="wrong">×</i>Wrong release</li>
+            <li><i class="asked">?</i>Needed review</li>
+            <li><i class="extra">·</i>Clear order held</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">What I’d take into a real rollout</h2>
+        <div>
+          <h3>Two readers can agree and both be wrong</h3>
+          <p>The form says 20 units and a note says 24. The parser and Qwen both picked 20. Requiring them to agree still lets the wrong order through.
+            <button type="button" class="open" data-case="3-4" data-rule="agree" hidden>Open that order</button>
+          </p>
+        </div>
+        <div>
+          <h3>A missed field can still lead to a safe decision</h3>
+          <p>The buyer withdrew a quantity of ten. Claude cleared the entire order, including the two codes that were still valid. It lost the exact match but held the order for review.
+            <button type="button" class="open" data-case="9-6" data-rule="filled" hidden>See the withdrawn quantity</button>
+          </p>
+        </div>
+        <div>
+          <h3>What does an extra check cost?</h3>
+          <p>Try an order for four dozen units. The parser misses the quantity, so even a correct answer of 48 goes to a person under the matching rule. Before rollout, I’d measure how often that happens on real orders and how much time each review takes.
+            <button type="button" class="open" data-case="1-5" data-rule="agree" hidden>Inspect the handoff</button>
+          </p>
+        </div>
+      </section>
+
+      <section class="method" aria-labelledby="method-title">
+        <h2 id="method-title">How I ran it</h2>
+        <div>
+          <p>
+            These are synthetic stress tests, so the scores don’t predict production accuracy. The first 20 messages cover four orders with five variations each. I froze 80 more messages and their answers before running the new cases. There are 63 complete requests and 37 that need clarification. All three models got the same extraction instructions and output
+            format, once per message. This page replays those recorded answers.
+            The parser runs in your browser. Its timing uses 10,000 parses per message on the benchmark machine. Model times come from the recorded runs, including concurrent calls for the new cases.
+          </p>
+          <ul>
+            <li>Qwen2.5-1.5B-Instruct (Q4_K_M) ran on an Apple M4 through llama.cpp, temperature 0.</li>
+            <li>Claude Haiku 5.5 ran through Claude Code with no tools and default settings. The cost is the CLI’s list-price estimate. The time is the reported API duration.</li>
+            <li>GPT-6.3 Astra ran through Codex with low reasoning effort on a ChatGPT plan. Codex didn’t report a dollar cost. Each time includes starting a fresh process and waiting for the response. These timings describe the setups, so they don’t rank model speed.</li>
+            <li>I threw out a first Claude run because I hadn’t given it the output format Qwen had. It read the values correctly but named the fields its own way.</li>
+            <li>After the original 20 cases I fixed a parser bug. It was reading “LM-34 units” as 34 units.</li>
+          </ul>
+          <p class="files">
+            <a href="/lab/cases.mjs">Original cases</a>
+            <a href="/lab/challenge.mjs">80 challenge cases</a>
+            <a href="/lab/score.mjs">Scoring</a>
+            <a href="/lab/record.mjs">Recording helper</a>
+            <a href="/lab/prompt.mjs">Instructions</a>
+            <a href="/lab/engine.mjs">Parser and rules</a>
+            <a href="/lab/run.mjs">Qwen runner</a>
+            <a href="/lab/run-claude.mjs">Claude runner</a>
+            <a href="/lab/run-gpt.mjs">GPT runner</a>
+            <a href="/lab/results.json">Qwen answers</a>
+            <a href="/lab/results-claude.json">Claude answers</a>
+            <a href="/lab/results-gpt.json">GPT answers</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="https://antoniourbinajr.com/">antonio.urbina</a><a href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

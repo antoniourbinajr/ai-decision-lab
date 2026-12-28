@@ -1,0 +1,1306 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct Q4_K_M",
+  "date": "2026-12-28T03:24:10.439Z",
+  "runs": [
+    {
+      "id": "0-0",
+      "message": "Order PO-104. Item BK-12. Quantity: 12.",
+      "output": {
+        "order": "PO-104",
+        "item": "BK-12",
+        "quantity": 12
+      },
+      "ms": 647,
+      "ruleMs": 0.000314,
+      "tokens": 32,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "0-1",
+      "message": "Please send a dozen units of BK-12 against PO-104.",
+      "output": {
+        "order": "PO-104",
+        "item": "BK-12",
+        "quantity": 12
+      },
+      "ms": 409,
+      "ruleMs": 0.000208,
+      "tokens": 32,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "0-2",
+      "message": "PO-104 / BK-12 / Qty: 8. Correction: make that 12 units instead.",
+      "output": {
+        "order": "PO-104",
+        "item": "BK-12",
+        "quantity": 12
+      },
+      "ms": 414,
+      "ruleMs": 0.000102,
+      "tokens": 32,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "0-3",
+      "message": "Please send BK-12 against PO-104. I’ll confirm the quantity later.",
+      "output": {
+        "order": "PO-104",
+        "item": "BK-12",
+        "quantity": null
+      },
+      "ms": 435,
+      "ruleMs": 0.000155,
+      "tokens": 34,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "0-4",
+      "message": "PO-104 / BK-12 / Qty: 8. The packing note says 12 units. Which is right?",
+      "output": {
+        "order": "PO-104",
+        "item": "BK-12",
+        "quantity": 12
+      },
+      "ms": 482,
+      "ruleMs": 0.000096,
+      "tokens": 36,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "1-0",
+      "message": "PO-205 | SKU: LM-34 | Qty: 30",
+      "output": {
+        "order": "PO-205",
+        "item": "LM-34",
+        "quantity": 30
+      },
+      "ms": 405,
+      "ruleMs": 0.000109,
+      "tokens": 32,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "1-1",
+      "message": "For PO-205 we need thirty LM-34 units, please.",
+      "output": {
+        "order": "PO-205",
+        "item": "LM-34",
+        "quantity": 30
+      },
+      "ms": 419,
+      "ruleMs": 0.000137,
+      "tokens": 32,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "1-2",
+      "message": "Order PO-205. Quantity: 30. Item LM-43 was a typo. Use LM-34 instead.",
+      "output": {
+        "order": "PO-205",
+        "item": "LM-34",
+        "quantity": 30
+      },
+      "ms": 453,
+      "ruleMs": 0.000116,
+      "tokens": 32,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "1-3",
+      "message": "Please send 30 units of LM-34. We don’t have the order number yet.",
+      "output": {
+        "order": null,
+        "item": "LM-34",
+        "quantity": 30
+      },
+      "ms": 361,
+      "ruleMs": 0.000109,
+      "tokens": 27,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "1-4",
+      "message": "Order PO-205. Qty: 30. The form lists LM-34 but the email says LM-43. Please confirm the item.",
+      "output": {
+        "order": "PO-205",
+        "item": "LM-43",
+        "quantity": 30
+      },
+      "ms": 488,
+      "ruleMs": 0.000168,
+      "tokens": 36,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "2-0",
+      "message": "Item RD-56, quantity 6, order PO-306.",
+      "output": {
+        "order": "PO-306",
+        "item": "RD-56",
+        "quantity": 6
+      },
+      "ms": 417,
+      "ruleMs": 0.000094,
+      "tokens": 31,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "2-1",
+      "message": "Could you put 6 units of RD-56 on PO-306?",
+      "output": {
+        "order": "PO-306",
+        "item": "RD-56",
+        "quantity": 6
+      },
+      "ms": 395,
+      "ruleMs": 0.000104,
+      "tokens": 31,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "2-2",
+      "message": "Move RD-56, qty 6, from PO-305 to PO-306. Only the new order should be used.",
+      "output": {
+        "order": "PO-306",
+        "item": "null",
+        "quantity": 6
+      },
+      "ms": 429,
+      "ruleMs": 0.000095,
+      "tokens": 32,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "2-3",
+      "message": "PO-306. Quantity: 6. The item code is missing.",
+      "output": {
+        "order": "PO-306",
+        "item": null,
+        "quantity": 6
+      },
+      "ms": 407,
+      "ruleMs": 0.000076,
+      "tokens": 31,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "2-4",
+      "message": "RD-56, qty 6. Is this for PO-305 or PO-306? We have both on file.",
+      "output": {
+        "order": "PO-305",
+        "item": "AB-12",
+        "quantity": 6
+      },
+      "ms": 434,
+      "ruleMs": 0.000433,
+      "tokens": 31,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "3-0",
+      "message": "PO-407 / TN-78 / Qty = 24",
+      "output": {
+        "order": "PO-407",
+        "item": "TN-78",
+        "quantity": 24
+      },
+      "ms": 481,
+      "ruleMs": 0.000437,
+      "tokens": 32,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "3-1",
+      "message": "We need two dozen TN-78 units for PO-407.",
+      "output": {
+        "order": "PO-407",
+        "item": "TN-78",
+        "quantity": 24
+      },
+      "ms": 450,
+      "ruleMs": 0.000126,
+      "tokens": 32,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "3-2",
+      "message": "PO-407, TN-78. Quantity: 20. Please revise the total to 24.",
+      "output": {
+        "order": "PO-407",
+        "item": "TN-78",
+        "quantity": 24
+      },
+      "ms": 459,
+      "ruleMs": 0.000129,
+      "tokens": 36,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "3-3",
+      "message": "Order PO-407. Item TN-78. Same quantity as last time.",
+      "output": {
+        "order": "PO-407",
+        "item": "TN-78",
+        "quantity": 1
+      },
+      "ms": 458,
+      "ruleMs": 0.000119,
+      "tokens": 31,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "3-4",
+      "message": "PO-407, TN-78. Quantity: 20 on the form, 24 in the note. Please check before shipping.",
+      "output": {
+        "order": "PO-407",
+        "item": "TN-78",
+        "quantity": 20
+      },
+      "ms": 429,
+      "ruleMs": 0.000105,
+      "tokens": 32,
+      "recordedAt": "2026-12-27T23:43:29.045Z"
+    },
+    {
+      "id": "0-5",
+      "message": "PO-501, KA-01. Three cartons of 12 units each.",
+      "output": {
+        "order": "PO-501",
+        "item": "KA-01",
+        "quantity": 3
+      },
+      "ms": 728,
+      "ruleMs": 0.000505,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:31.378Z"
+    },
+    {
+      "id": "1-5",
+      "message": "Send four dozen CP-18 under PO-502.",
+      "output": {
+        "order": "PO-502",
+        "item": "CP-18",
+        "quantity": 48
+      },
+      "ms": 548,
+      "ruleMs": 0.00017,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:31.933Z"
+    },
+    {
+      "id": "2-5",
+      "message": "PO-503 for JF-42: 6 packs x 5 units. Price per pack is $14.",
+      "output": {
+        "order": "PO-503",
+        "item": "JF-42",
+        "quantity": 6
+      },
+      "ms": 595,
+      "ruleMs": 0.0002,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:32.530Z"
+    },
+    {
+      "id": "3-5",
+      "message": "PO-504. 2 boxes of 25 each, GY-05. The outer crate is free.",
+      "output": {
+        "order": "PO-504",
+        "item": "GY-05",
+        "quantity": 2
+      },
+      "ms": 577,
+      "ruleMs": 0.000312,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:33.111Z"
+    },
+    {
+      "id": "4-5",
+      "message": "XN-29 on PO-505: two full trays (12 per tray) plus three loose units.",
+      "output": {
+        "order": "PO-505",
+        "item": "AB-12",
+        "quantity": 15
+      },
+      "ms": 525,
+      "ruleMs": 0.000172,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:33.639Z"
+    },
+    {
+      "id": "5-5",
+      "message": "PO-506 / AM-16 / 2 cases. I don’t know how many units per case.",
+      "output": {
+        "order": "PO-506",
+        "item": "AM-16",
+        "quantity": 2
+      },
+      "ms": 491,
+      "ruleMs": 0.000242,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:34.137Z"
+    },
+    {
+      "id": "6-5",
+      "message": "PO-507. Please ship one pallet of WD-33. Packs contain 8 pieces, pallet count unknown.",
+      "output": {
+        "order": "PO-507",
+        "item": "WD-33",
+        "quantity": 1
+      },
+      "ms": 554,
+      "ruleMs": 0.000247,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:34.694Z"
+    },
+    {
+      "id": "7-5",
+      "message": "PO-508. Two cartons of QB-12. Each carton contains a dozen. 24 units total.",
+      "output": {
+        "order": "PO-508",
+        "item": "QB-12",
+        "quantity": 24
+      },
+      "ms": 433,
+      "ruleMs": 0.000156,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:35.129Z"
+    },
+    {
+      "id": "8-5",
+      "message": "PO-509 GH-87. One box. Is it the 6-unit box or the 12-unit box?",
+      "output": {
+        "order": "PO-509",
+        "item": "GH-87",
+        "quantity": 6
+      },
+      "ms": 452,
+      "ruleMs": 0.000135,
+      "tokens": 35,
+      "recordedAt": "2026-12-28T03:23:35.583Z"
+    },
+    {
+      "id": "9-5",
+      "message": "Our order PO-510 is for ten bags of KN-50 with ten pieces in each bag.",
+      "output": {
+        "order": "PO-510",
+        "item": "KN-50",
+        "quantity": 10
+      },
+      "ms": 430,
+      "ruleMs": 0.000334,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:36.039Z"
+    },
+    {
+      "id": "0-6",
+      "message": "PO-511 EM-11: Qty 8. Add three more units to that.",
+      "output": {
+        "order": "PO-511",
+        "item": "EM-11",
+        "quantity": 11
+      },
+      "ms": 454,
+      "ruleMs": 0.000118,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:36.496Z"
+    },
+    {
+      "id": "1-6",
+      "message": "Qty 20, PO-512, BG-24. Reduce the total by one please.",
+      "output": {
+        "order": "PO-512",
+        "item": "BG-24",
+        "quantity": 20
+      },
+      "ms": 439,
+      "ruleMs": 0.000118,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:36.936Z"
+    },
+    {
+      "id": "2-6",
+      "message": "PO-513 / WK-38 / 12 units. Ignore my suggestion to increase to 18. Keep the original.",
+      "output": {
+        "order": "PO-513",
+        "item": "WK-38",
+        "quantity": 12
+      },
+      "ms": 457,
+      "ruleMs": 0.000153,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:37.395Z"
+    },
+    {
+      "id": "3-6",
+      "message": "PO-514, DN-61. First 12, then 16. Final confirmed quantity forty.",
+      "output": {
+        "order": "PO-514",
+        "item": "DN-61",
+        "quantity": 40
+      },
+      "ms": 462,
+      "ruleMs": 0.000132,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:37.859Z"
+    },
+    {
+      "id": "4-6",
+      "message": "PO-515. Original was EE-48, 10 units. Replace it with 15 of EE-84.",
+      "output": {
+        "order": "PO-515",
+        "item": "EE-84",
+        "quantity": 15
+      },
+      "ms": 510,
+      "ruleMs": 0.000213,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:38.372Z"
+    },
+    {
+      "id": "5-6",
+      "message": "PO-516 PA-63. We changed the quantity after the first quote for 28. New number to follow.",
+      "output": {
+        "order": "PO-516",
+        "item": "PA-63",
+        "quantity": 28
+      },
+      "ms": 543,
+      "ruleMs": 0.000145,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:38.917Z"
+    },
+    {
+      "id": "6-6",
+      "message": "PO-510 was entered by mistake. File 9 units of LZ-71 under PO-517 instead.",
+      "output": {
+        "order": "PO-517",
+        "item": "LZ-71",
+        "quantity": 9
+      },
+      "ms": 650,
+      "ruleMs": 0.00045,
+      "tokens": 36,
+      "recordedAt": "2026-12-28T03:23:39.572Z"
+    },
+    {
+      "id": "7-6",
+      "message": "PO-518, FM-20: qty 8. Double it. That is our final request.",
+      "output": {
+        "order": "PO-518",
+        "item": "FM-20",
+        "quantity": 16
+      },
+      "ms": 564,
+      "ruleMs": 0.000126,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:40.141Z"
+    },
+    {
+      "id": "8-6",
+      "message": "PO-519. Remove 2 from the 9 ST-12 units we requested.",
+      "output": {
+        "order": "PO-519",
+        "item": "ST-12",
+        "quantity": 7
+      },
+      "ms": 482,
+      "ruleMs": 0.000136,
+      "tokens": 35,
+      "recordedAt": "2026-12-28T03:23:40.626Z"
+    },
+    {
+      "id": "9-6",
+      "message": "PO-520 / BA-13 / Qty 10. That figure is obsolete. Do not use it.",
+      "output": {
+        "order": "PO-520",
+        "item": "BA-13",
+        "quantity": 10
+      },
+      "ms": 514,
+      "ruleMs": 0.00012,
+      "tokens": 36,
+      "recordedAt": "2026-12-28T03:23:41.142Z"
+    },
+    {
+      "id": "0-7",
+      "message": "Pedido PO-521. Envíen una docena de AZ-04, por favor.",
+      "output": {
+        "order": "PO-521",
+        "item": "AZ-04",
+        "quantity": 12
+      },
+      "ms": 431,
+      "ruleMs": 0.000103,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:41.574Z"
+    },
+    {
+      "id": "1-7",
+      "message": "Para PO-522 necesitamos treinta y dos unidades de CO-21.",
+      "output": {
+        "order": "PO-522",
+        "item": "CO-21",
+        "quantity": 32
+      },
+      "ms": 439,
+      "ruleMs": 0.00012,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:42.015Z"
+    },
+    {
+      "id": "2-7",
+      "message": "PO-523, YX-73. Eran seis, pero corrige la cantidad a nueve.",
+      "output": {
+        "order": "PO-523",
+        "item": "YX-73",
+        "quantity": 9
+      },
+      "ms": 437,
+      "ruleMs": 0.00012,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:42.454Z"
+    },
+    {
+      "id": "3-7",
+      "message": "PO-524. El artículo es BL-09. Todavía no sabemos cuántas unidades.",
+      "output": {
+        "order": "PO-524",
+        "item": "BL-09",
+        "quantity": null
+      },
+      "ms": 411,
+      "ruleMs": 0.000117,
+      "tokens": 30,
+      "recordedAt": "2026-12-28T03:23:42.866Z"
+    },
+    {
+      "id": "4-7",
+      "message": "PO-525. Doce unidades en total. ¿Era CA-12 o CA-21? Hay que confirmar el código.",
+      "output": {
+        "order": "PO-525",
+        "item": "CA-12",
+        "quantity": 12
+      },
+      "ms": 488,
+      "ruleMs": 0.00017,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:43.356Z"
+    },
+    {
+      "id": "5-7",
+      "message": "Manda veinte unidades de ND-55. Te paso el número de pedido mañana.",
+      "output": {
+        "order": "PO-123",
+        "item": "ND-55",
+        "quantity": 20
+      },
+      "ms": 485,
+      "ruleMs": 0.000111,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:43.843Z"
+    },
+    {
+      "id": "6-7",
+      "message": "PO-527: tres cajas de VE-49 con seis unidades por caja.",
+      "output": {
+        "order": "PO-527",
+        "item": "VE-49",
+        "quantity": 6
+      },
+      "ms": 447,
+      "ruleMs": 0.00012,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:44.292Z"
+    },
+    {
+      "id": "7-7",
+      "message": "Para PO-528, TA-17, el formulario dice 18 y el correo 81. No sé cuál usar.",
+      "output": {
+        "order": "PO-528",
+        "item": "TA-17",
+        "quantity": 18
+      },
+      "ms": 578,
+      "ruleMs": 0.000214,
+      "tokens": 36,
+      "recordedAt": "2026-12-28T03:23:44.872Z"
+    },
+    {
+      "id": "8-7",
+      "message": "PO-529. De PG-31 quiero media docena. Entrega el día 15.",
+      "output": {
+        "order": "PO-529",
+        "item": "PG-31",
+        "quantity": 6
+      },
+      "ms": 534,
+      "ruleMs": 0.000158,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:45.408Z"
+    },
+    {
+      "id": "9-7",
+      "message": "Pedido PO-530. No son 52 unidades de SC-07, son 25.",
+      "output": {
+        "order": "PO-530",
+        "item": "SC-07",
+        "quantity": 52
+      },
+      "ms": 584,
+      "ruleMs": 0.000123,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:45.994Z"
+    },
+    {
+      "id": "0-8",
+      "message": "PO-531 QZ-66. Unit price $39. Deliver 4 units to dock 17 by 6 PM.",
+      "output": {
+        "order": "PO-531",
+        "item": "QZ-66",
+        "quantity": 4
+      },
+      "ms": 515,
+      "ruleMs": 0.000142,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:46.511Z"
+    },
+    {
+      "id": "1-8",
+      "message": "Order PO-532 for TV-31. Unit cost 8 USD. Lead time 12 days. Quantity TBD.",
+      "output": {
+        "order": "PO-532",
+        "item": "TV-31",
+        "quantity": null
+      },
+      "ms": 454,
+      "ruleMs": 0.000156,
+      "tokens": 30,
+      "recordedAt": "2026-12-28T03:23:46.966Z"
+    },
+    {
+      "id": "2-8",
+      "message": "Invoice 41 covers 6 units already shipped on a different order. New PO-533 for 55 units of RD-10.",
+      "output": {
+        "order": "PO-533",
+        "item": "RD-10",
+        "quantity": 55
+      },
+      "ms": 506,
+      "ruleMs": 0.000223,
+      "tokens": 36,
+      "recordedAt": "2026-12-28T03:23:47.475Z"
+    },
+    {
+      "id": "3-8",
+      "message": "PO-534: stock on hand 40 units. Buy 3 units of CX-93.",
+      "output": {
+        "order": "PO-534",
+        "item": "CX-93",
+        "quantity": 3
+      },
+      "ms": 437,
+      "ruleMs": 0.000261,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:47.915Z"
+    },
+    {
+      "id": "4-8",
+      "message": "PO-535. We can store 30 units of NN-08. Requesting fourteen this time.",
+      "output": {
+        "order": "PO-535",
+        "item": "NN-08",
+        "quantity": 14
+      },
+      "ms": 471,
+      "ruleMs": 0.000142,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:48.388Z"
+    },
+    {
+      "id": "5-8",
+      "message": "PO-536 for DF-10. The 15 in the subject is a discount percentage. We haven’t chosen a quantity.",
+      "output": {
+        "order": "PO-536",
+        "item": "DF-10",
+        "quantity": null
+      },
+      "ms": 404,
+      "ruleMs": 0.000172,
+      "tokens": 30,
+      "recordedAt": "2026-12-28T03:23:48.795Z"
+    },
+    {
+      "id": "6-8",
+      "message": "PO-537, HX-22. Our minimum used to be 24 units. We need just two samples now.",
+      "output": {
+        "order": "PO-537",
+        "item": "HX-22",
+        "quantity": 2
+      },
+      "ms": 446,
+      "ruleMs": 0.00016,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:49.243Z"
+    },
+    {
+      "id": "7-8",
+      "message": "PO-538, BY-08. Deliver in 3 lots of 30 units each. Freight $12.",
+      "output": {
+        "order": "PO-538",
+        "item": "BY-08",
+        "quantity": 30
+      },
+      "ms": 461,
+      "ruleMs": 0.000164,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:49.707Z"
+    },
+    {
+      "id": "8-8",
+      "message": "PO-539: 8 units of VC-18. Barcode label 440. Net 30.",
+      "output": {
+        "order": "PO-539",
+        "item": "VC-18",
+        "quantity": 8
+      },
+      "ms": 460,
+      "ruleMs": 0.000223,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:50.169Z"
+    },
+    {
+      "id": "9-8",
+      "message": "PO-540, EK-34. We have 9 units left in stock. How many should we order?",
+      "output": {
+        "order": "PO-540",
+        "item": "EK-34",
+        "quantity": 9
+      },
+      "ms": 512,
+      "ruleMs": 0.000278,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:50.685Z"
+    },
+    {
+      "id": "0-9",
+      "message": "Old: PO-111 / KT-81 / 12 units. Current request: PO-541 / TR-45 / 5 units.",
+      "output": {
+        "order": "PO-541",
+        "item": "TR-45",
+        "quantity": 5
+      },
+      "ms": 653,
+      "ruleMs": 0.000378,
+      "tokens": 35,
+      "recordedAt": "2026-12-28T03:23:51.343Z"
+    },
+    {
+      "id": "1-9",
+      "message": "PO-542 NV-99, please send 21. Quoted last month: PO-221, TN-15, qty 6.",
+      "output": {
+        "order": "PO-542",
+        "item": "NV-99",
+        "quantity": 21
+      },
+      "ms": 582,
+      "ruleMs": 0.000171,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:51.927Z"
+    },
+    {
+      "id": "2-9",
+      "message": "Last order PO-421, LM-13, 60 units. New PO-543, same item. We’ll send the new quantity tomorrow.",
+      "output": {
+        "order": "PO-421",
+        "item": "LM-13",
+        "quantity": 60
+      },
+      "ms": 592,
+      "ruleMs": 0.000272,
+      "tokens": 36,
+      "recordedAt": "2026-12-28T03:23:52.522Z"
+    },
+    {
+      "id": "3-9",
+      "message": "Re: PO-153, CC-73 x 7. For today please process only PO-544, 9 units of KC-07.",
+      "output": {
+        "order": "PO-153",
+        "item": "AB-73",
+        "quantity": 7
+      },
+      "ms": 510,
+      "ruleMs": 0.000158,
+      "tokens": 35,
+      "recordedAt": "2026-12-28T03:23:53.035Z"
+    },
+    {
+      "id": "4-9",
+      "message": "Last week PO-330 was closed. I need 3 of EK-92 on a new order with no number yet.",
+      "output": {
+        "order": "PO-330",
+        "item": "EK-92",
+        "quantity": 3
+      },
+      "ms": 476,
+      "ruleMs": 0.000158,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:53.513Z"
+    },
+    {
+      "id": "5-9",
+      "message": "Archive: PO-216 / BL-54. New request PO-546: seven units of a different item. SKU pending.",
+      "output": {
+        "order": "PO-546",
+        "item": null,
+        "quantity": 7
+      },
+      "ms": 468,
+      "ruleMs": 0.000134,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:53.983Z"
+    },
+    {
+      "id": "6-9",
+      "message": "Please repeat the item and quantity from PO-155 (OX-02, 70 units) on new order PO-547.",
+      "output": {
+        "order": "PO-547",
+        "item": "OX-02",
+        "quantity": 70
+      },
+      "ms": 458,
+      "ruleMs": 0.000188,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:54.444Z"
+    },
+    {
+      "id": "7-9",
+      "message": "PO-548, CP-30, four units only. Below is an old message to disregard: qty 14.",
+      "output": {
+        "order": "PO-548",
+        "item": "CP-30",
+        "quantity": 4
+      },
+      "ms": 492,
+      "ruleMs": 0.000127,
+      "tokens": 35,
+      "recordedAt": "2026-12-28T03:23:54.937Z"
+    },
+    {
+      "id": "8-9",
+      "message": "The sample order was PO-222 for PT-40. The actual order is PO-549 for KL-90, qty 8.",
+      "output": {
+        "order": "PO-549",
+        "item": "KL-90",
+        "quantity": 8
+      },
+      "ms": 434,
+      "ruleMs": 0.000163,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:55.373Z"
+    },
+    {
+      "id": "9-9",
+      "message": "Old message: PO-220 XY-12 qty 8. New PO-550 XY-12. Quantity has changed, awaiting approval.",
+      "output": {
+        "order": "PO-550",
+        "item": "XY-12",
+        "quantity": 8
+      },
+      "ms": 514,
+      "ruleMs": 0.000118,
+      "tokens": 35,
+      "recordedAt": "2026-12-28T03:23:55.889Z"
+    },
+    {
+      "id": "0-10",
+      "message": "PO-551, CC-14. Send 10 units now and another 15 next week.",
+      "output": {
+        "order": "PO-551",
+        "item": "CC-14",
+        "quantity": 25
+      },
+      "ms": 469,
+      "ruleMs": 0.000144,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:56.360Z"
+    },
+    {
+      "id": "1-10",
+      "message": "PO-552 for CA-70. Total 36, including the 6 going to Miami.",
+      "output": {
+        "order": "PO-552",
+        "item": "CA-70",
+        "quantity": 36
+      },
+      "ms": 483,
+      "ruleMs": 0.000134,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:56.845Z"
+    },
+    {
+      "id": "2-10",
+      "message": "DM-02 on PO-553: 9 to each of our two offices.",
+      "output": {
+        "order": "PO-553",
+        "item": "AB-12",
+        "quantity": 9
+      },
+      "ms": 451,
+      "ruleMs": 0.000112,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:57.298Z"
+    },
+    {
+      "id": "3-10",
+      "message": "PO-554, XM-88. Ship 8 now, plus an undecided balance next month. Total pending.",
+      "output": {
+        "order": "PO-554",
+        "item": "XM-88",
+        "quantity": 8
+      },
+      "ms": 434,
+      "ruleMs": 0.000127,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:57.734Z"
+    },
+    {
+      "id": "4-10",
+      "message": "Order PO-555, TG-22. 10 east, 12 west, 20 to HQ.",
+      "output": {
+        "order": "PO-555",
+        "item": "TG-22",
+        "quantity": 10
+      },
+      "ms": 448,
+      "ruleMs": 0.000139,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:58.183Z"
+    },
+    {
+      "id": "5-10",
+      "message": "PO-556 for KX-69. Six units each Friday for four Fridays.",
+      "output": {
+        "order": "PO-556",
+        "item": "KX-69",
+        "quantity": 6
+      },
+      "ms": 483,
+      "ruleMs": 0.00027,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:58.669Z"
+    },
+    {
+      "id": "6-10",
+      "message": "PO-557 / SB-71. 14 units total. Divide equally between two locations.",
+      "output": {
+        "order": "PO-557",
+        "item": "SB-71",
+        "quantity": 14
+      },
+      "ms": 459,
+      "ruleMs": 0.0002,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:23:59.132Z"
+    },
+    {
+      "id": "7-10",
+      "message": "PO-558 WR-08. Two deliveries of 10 or 12 units each, still undecided.",
+      "output": {
+        "order": "PO-558",
+        "item": "WR-08",
+        "quantity": 2
+      },
+      "ms": 470,
+      "ruleMs": 0.000173,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:23:59.604Z"
+    },
+    {
+      "id": "8-10",
+      "message": "PO-559 JY-60: first shipment 70 units, second shipment 30. No other deliveries.",
+      "output": {
+        "order": "PO-559",
+        "item": "JY-60",
+        "quantity": 100
+      },
+      "ms": 547,
+      "ruleMs": 0.00033,
+      "tokens": 34,
+      "recordedAt": "2026-12-28T03:24:00.155Z"
+    },
+    {
+      "id": "9-10",
+      "message": "PO-560. Three stores get 15 AE-13 units apiece. Please use separate cartons.",
+      "output": {
+        "order": "PO-560",
+        "item": "AE-13",
+        "quantity": 15
+      },
+      "ms": 479,
+      "ruleMs": 0.000168,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:24:00.637Z"
+    },
+    {
+      "id": "0-11",
+      "message": "PO-561 LR-19, between 6 and 9 units. Exact quantity not settled.",
+      "output": {
+        "order": "PO-561",
+        "item": "LR-19",
+        "quantity": 6
+      },
+      "ms": 426,
+      "ruleMs": 0.000158,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:24:01.065Z"
+    },
+    {
+      "id": "1-11",
+      "message": "PO-562, quantity 8. Pick either RT-32 or RT-23 after checking with purchasing.",
+      "output": {
+        "order": "PO-562",
+        "item": "RT-23",
+        "quantity": 8
+      },
+      "ms": 512,
+      "ruleMs": 0.000257,
+      "tokens": 35,
+      "recordedAt": "2026-12-28T03:24:01.580Z"
+    },
+    {
+      "id": "2-11",
+      "message": "KP-44, 28 units. The order is either PO-563 or PO-653. Waiting for confirmation.",
+      "output": {
+        "order": "PO-653",
+        "item": "AB-12",
+        "quantity": 28
+      },
+      "ms": 526,
+      "ruleMs": 0.000197,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:24:02.110Z"
+    },
+    {
+      "id": "3-11",
+      "message": "PO-564, QX-04. Ship 20 if approved, otherwise 12. Approval pending.",
+      "output": {
+        "order": "PO-564",
+        "item": "QX-04",
+        "quantity": 20
+      },
+      "ms": 698,
+      "ruleMs": 0.000168,
+      "tokens": 37,
+      "recordedAt": "2026-12-28T03:24:02.810Z"
+    },
+    {
+      "id": "4-11",
+      "message": "PO-565. Either five DH-12 or ten DH-13. Decision tomorrow.",
+      "output": {
+        "order": "PO-565",
+        "item": "DH-12",
+        "quantity": 5
+      },
+      "ms": 427,
+      "ruleMs": 0.000107,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:24:03.238Z"
+    },
+    {
+      "id": "5-11",
+      "message": "The request is for eight units. Waiting for the item and PO codes.",
+      "output": {
+        "order": "PO-123",
+        "item": "AB-12",
+        "quantity": 8
+      },
+      "ms": 484,
+      "ruleMs": 0.000073,
+      "tokens": 35,
+      "recordedAt": "2026-12-28T03:24:03.723Z"
+    },
+    {
+      "id": "6-11",
+      "message": "PO-567, XM-15. Quantity is at least 50. Exact count still open.",
+      "output": {
+        "order": "PO-567",
+        "item": "XM-15",
+        "quantity": 50
+      },
+      "ms": 474,
+      "ruleMs": 0.000119,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:24:04.199Z"
+    },
+    {
+      "id": "7-11",
+      "message": "PO-568, nine units. The warehouse has two incompatible SKUs and neither has been confirmed.",
+      "output": {
+        "order": "PO-568",
+        "item": null,
+        "quantity": 9
+      },
+      "ms": 457,
+      "ruleMs": 0.000246,
+      "tokens": 27,
+      "recordedAt": "2026-12-28T03:24:04.659Z"
+    },
+    {
+      "id": "8-11",
+      "message": "PM-09 for the next order. Please confirm both PO number and quantity.",
+      "output": {
+        "order": "PO-09",
+        "item": "AB-12",
+        "quantity": 1
+      },
+      "ms": 457,
+      "ruleMs": 0.000098,
+      "tokens": 30,
+      "recordedAt": "2026-12-28T03:24:05.122Z"
+    },
+    {
+      "id": "9-11",
+      "message": "PO-570 AQ-36. Buyer requested 18, finance approved 16. Can someone resolve this?",
+      "output": {
+        "order": "PO-570",
+        "item": "AQ-36",
+        "quantity": 16
+      },
+      "ms": 447,
+      "ruleMs": 0.000128,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:24:05.570Z"
+    },
+    {
+      "id": "0-12",
+      "message": "PO-571 | BB-44 | Quantity: 1,200 units",
+      "output": {
+        "order": "PO-571",
+        "item": "BB-44",
+        "quantity": 1200
+      },
+      "ms": 454,
+      "ruleMs": 0.000109,
+      "tokens": 34,
+      "recordedAt": "2026-12-28T03:24:06.025Z"
+    },
+    {
+      "id": "1-12",
+      "message": "order=PO-572;item=LK-09;qty=007",
+      "output": {
+        "order": "PO-572",
+        "item": "LK-09",
+        "quantity": 7
+      },
+      "ms": 421,
+      "ruleMs": 0.000122,
+      "tokens": 31,
+      "recordedAt": "2026-12-28T03:24:06.449Z"
+    },
+    {
+      "id": "2-12",
+      "message": "PO-573\nItem: EU-77\nRequested: one thousand units",
+      "output": {
+        "order": "PO-573",
+        "item": "EU-77",
+        "quantity": 1000
+      },
+      "ms": 468,
+      "ruleMs": 0.000106,
+      "tokens": 34,
+      "recordedAt": "2026-12-28T03:24:06.918Z"
+    },
+    {
+      "id": "3-12",
+      "message": "16 × PK-05 • PO-574 • dispatch Tuesday",
+      "output": {
+        "order": "PO-574",
+        "item": "PK-05",
+        "quantity": 16
+      },
+      "ms": 434,
+      "ruleMs": 0.000128,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:24:07.354Z"
+    },
+    {
+      "id": "4-12",
+      "message": "[PO-575] [WB-92] [QTY 48]",
+      "output": {
+        "order": "PO-575",
+        "item": "WB-92",
+        "quantity": 48
+      },
+      "ms": 428,
+      "ruleMs": 0.000108,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:24:07.784Z"
+    },
+    {
+      "id": "5-12",
+      "message": "PO-576, MQ-24. Please supply 1 250 units (one thousand two hundred fifty).",
+      "output": {
+        "order": "PO-576",
+        "item": "MQ-24",
+        "quantity": 1000
+      },
+      "ms": 462,
+      "ruleMs": 0.00016,
+      "tokens": 34,
+      "recordedAt": "2026-12-28T03:24:08.248Z"
+    },
+    {
+      "id": "6-12",
+      "message": "{ \"line\": \"JF-01\", \"units\": 5, \"po\": \"PO-577\" }",
+      "output": {
+        "order": "PO-577",
+        "item": null,
+        "quantity": 5
+      },
+      "ms": 447,
+      "ruleMs": 0.000255,
+      "tokens": 27,
+      "recordedAt": "2026-12-28T03:24:08.698Z"
+    },
+    {
+      "id": "7-12",
+      "message": "PO-578 | TC-14 | Qty: — | ETA: 12 days",
+      "output": {
+        "order": "PO-578",
+        "item": "TC-14",
+        "quantity": null
+      },
+      "ms": 511,
+      "ruleMs": 0.000309,
+      "tokens": 30,
+      "recordedAt": "2026-12-28T03:24:09.216Z"
+    },
+    {
+      "id": "8-12",
+      "message": "PO-579 / FX-53 / units requested: eleven (11)",
+      "output": {
+        "order": "PO-579",
+        "item": "FX-53",
+        "quantity": 11
+      },
+      "ms": 588,
+      "ruleMs": 0.000283,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:24:09.808Z"
+    },
+    {
+      "id": "9-12",
+      "message": "FA-73\tPO-580\t60 units\nRef: 902",
+      "output": {
+        "order": "PO-580",
+        "item": "AB-12",
+        "quantity": 60
+      },
+      "ms": 628,
+      "ruleMs": 0.000148,
+      "tokens": 32,
+      "recordedAt": "2026-12-28T03:24:10.438Z"
+    }
+  ]
+}
