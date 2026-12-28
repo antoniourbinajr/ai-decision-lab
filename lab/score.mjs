@@ -130,7 +130,7 @@ function cells(from, n) {
   for (let i = from; i < from + n; i = (Math.floor(i / 10) + 1) * 10) {
     const end = Math.min(from + n, (Math.floor(i / 10) + 1) * 10);
     const row = Math.floor(i / 10) * 10;
-    d += `M${i % 10}0 ${row + 4.5}h${(end - i) * 10 - 1}`;
+    d += `M${(i % 10) * 10} ${row + 4.5}h${(end - i) * 10 - 1}`;
   }
   return d;
 }
