@@ -1,18 +1,32 @@
 # AI Decision Lab
 
-**When should an order go to a person?** I gave the same 100 made-up order messages to a simple rules-based parser and three AI models, then released every order they filled in. The parser released 38 wrong orders. Qwen, a small model that runs locally, released 44. Claude and GPT released none.
+**When should AI stop and ask a person?**
 
-Then I held Qwen's orders until a second reader got the same values.
+Say a customer's form says 20 and their note says 24. You'd ask which one they want. Some software just picks a number and sends the order.
 
-| Who checks Qwen | Wrong orders released | Clear orders held for a person |
+I built this to see which tools catch that kind of thing, and when a person should look first. I gave the same 100 made-up orders to a simple program and three AI models, then counted the ones they would have sent out wrong.
+
+* **A simple program with no AI:** 38 wrong.
+* **Qwen, a small AI that runs on your own computer:** 44 wrong.
+* **Claude and GPT:** none wrong. When an order wasn't clear, they left it for a person.
+
+**[Try it live](https://antoniourbinajr.com/lab/)** and see what each one did with every order.
+
+## Does a second check help?
+
+It depends on who's checking. I had a second reader check Qwen, and an order only went out if both read it the same way.
+
+| Who checks Qwen | Sent out wrong | Clear orders stopped for a person |
 | --- | ---: | ---: |
 | Nobody | 44 | 2 |
-| The parser | 6 | 49 |
+| The simple program | 6 | 49 |
 | Claude or GPT | 0 | 18 |
 
-A check is only as good as the checker. Claude and GPT also did better alone than as a check. Each released all 63 clear orders with none wrong, so on these messages adding Qwen gains nothing. The check still calls the larger model, so I'm not claiming it saves time or money.
+Claude and GPT did even better alone. Each one sent out all 63 clear orders with none wrong, so on these messages adding Qwen gains nothing. The check still uses the bigger AI every time, so I'm not claiming it saves time or money.
 
-Try the conflict in PO-407. The form says 20 and a note says 24. Both the parser and Qwen pick 20, so a rule requiring them to agree still releases an order the buyer needs to clarify. Claude leaves the quantity blank, so its check holds the order.
+To see why the checker matters, open PO-407 in the lab. That's the order with 20 on the form and 24 in the note. The simple program and Qwen both pick 20, so they agree and the wrong order still goes out. Claude leaves the quantity blank, so its check stops the order.
+
+These are made-up messages with one recorded answer each. They don't tell you how any of these tools will do on your real orders.
 
 ## Run the recorded experiment
 
@@ -41,6 +55,8 @@ flowchart LR
     D --> S[Score decision]
     K[Expected fields] --> S
 ```
+
+The parser is the simple program from the top of this page. It follows fixed rules and uses no AI. A released order goes out with nobody looking. A held order waits for a person.
 
 The extractor returns the PO number, item code and total units. Missing or unresolved values should be null. The rules only see the readings. The scorer checks the decision against the answer key afterward.
 
