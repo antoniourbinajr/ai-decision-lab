@@ -478,26 +478,25 @@ thead td {
 }
 .tally path,
 .tally-key path {
-  stroke: none;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
+  fill: none;
+  stroke-width: 9;
+  stroke-dasharray: 9 1;
 }
 .tally .wrong,
 .tally-key .wrong {
-  fill: var(--wrong);
+  stroke: var(--wrong);
 }
 .tally .good,
 .tally-key .good {
-  fill: var(--blue);
+  stroke: var(--blue);
 }
 .tally .extra,
 .tally-key .extra {
-  fill: #8b9099;
+  stroke: #8b9099;
 }
 .tally .asked,
 .tally-key .asked {
-  fill: none;
-  stroke: var(--blue);
+  stroke: #a9b8f0;
 }
 .tally .count,
 .tally .held {

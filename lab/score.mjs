@@ -123,12 +123,17 @@ export function totals(readers, rule, indices) {
   );
 }
 
-// One 10 by 10 square per row of [label, reader, rule]. Each cell is one message.
-const cells = (from, n) =>
-  Array.from({ length: n }, (_, k) => {
-    const i = from + k;
-    return `M${(i % 10) * 10 + 0.5} ${Math.floor(i / 10) * 10 + 0.5}h8v8h-8z`;
-  }).join("");
+// Each chart is a 10 by 10 square with one cell per message, filled row by row.
+// A run of cells is one line. The dash pattern in lab.css cuts it into squares.
+function cells(from, n) {
+  let d = "";
+  for (let i = from; i < from + n; i = (Math.floor(i / 10) + 1) * 10) {
+    const end = Math.min(from + n, (Math.floor(i / 10) + 1) * 10);
+    const row = Math.floor(i / 10) * 10;
+    d += `M${i % 10}0 ${row + 4.5}h${(end - i) * 10 - 1}`;
+  }
+  return d;
+}
 export function tally(readers, rows) {
   return rows
     .map(([label, name, rule]) => {

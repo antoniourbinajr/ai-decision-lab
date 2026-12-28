@@ -94,8 +94,9 @@ test("each square chart draws one cell per message", () => {
   for (const rule of Object.keys(rules))
     for (const r of readers) {
       const svg = tally([r], [[r.name, r.name, rule]]);
-      const drawn = svg.match(/M[\d.]+ [\d.]+h8/g);
-      assert.equal(new Set(drawn).size, cases.length);
+      const runs = [...svg.matchAll(/M\d+ [\d.]+h(\d+)/g)];
+      const drawn = runs.reduce((sum, [, w]) => sum + (Number(w) + 1) / 10, 0);
+      assert.equal(drawn, cases.length);
     }
 });
 test("every rule accounts for every case and a check only removes releases", () => {
